@@ -26,6 +26,9 @@ export type BusFeedbacksSchema = {
   busSel: CompanionFeedbackSchema<{
     bus: string
   }>
+  busStereoReverse: CompanionFeedbackSchema<{
+    bus: string
+  }>
 }
 
 export const getBusFeedbacks = (instance: VoicemeeterInstance): CompanionFeedbackDefinitions<BusFeedbacksSchema> => {
@@ -163,6 +166,22 @@ export const getBusFeedbacks = (instance: VoicemeeterInstance): CompanionFeedbac
         let busId: string | number = feedback.options.bus === 'Selected' ? instance.selectedBus : feedback.options.bus
         busId = busName.indexOf(busId)
         return instance.data.busState[busId]?.sel
+      },
+    },
+
+    busStereoReverse: {
+      type: 'boolean',
+      name: 'Bus - Stereo Reverse',
+      description: 'Indicates if a Bus has Left and Right channels reversed',
+      options: [options(instance).busSelect],
+      defaultStyle: {
+        color: 0x000000,
+        bgcolor: 0xff0000,
+      },
+      callback: (feedback) => {
+        let busId: string | number = feedback.options.bus === 'Selected' ? instance.selectedBus : feedback.options.bus
+        busId = busName.indexOf(busId)
+        return instance.data.busState[busId]?.cross
       },
     },
   }

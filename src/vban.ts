@@ -729,7 +729,7 @@ export class VBAN {
 
       const feedbackUpdates: FeedbackId[] = []
       if (stripStateChange) feedbackUpdates.push('stripMono', 'stripMute', 'stripSolo', 'routing')
-      if (busStateChange) feedbackUpdates.push('busEQ', 'busEQAB', 'busEQAB', 'busMonitor', 'busMono', 'busMute', 'busSel')
+      if (busStateChange) feedbackUpdates.push('busEQ', 'busEQAB', 'busEQAB', 'busMonitor', 'busMono', 'busMute', 'busSel', 'busStereoReverse')
 
       this.instance.data = { ...(newData as VBANData), stripData: this.instance.data.stripData }
 

@@ -69,6 +69,13 @@ export type BusActionsSchema = {
     },
     void
   >
+  busStereoReverse: CompanionActionSchema<
+    {
+      bus: string
+      type: 'Toggle' | 'On' | 'Off'
+    },
+    void
+  >
 }
 
 export const getBusActions = (instance: VoicemeeterInstance): CompanionActionDefinitions<BusActionsSchema> => {
@@ -373,6 +380,28 @@ export const getBusActions = (instance: VoicemeeterInstance): CompanionActionDef
 
         if (instance.data.busState[busIndex].sel ? 1 : 0 !== value) {
           return instance.connection.sendCommand(`Bus[${busIndex}].Sel=${value}`)
+        }
+
+        return
+      },
+    },
+
+    busStereoReverse: {
+      name: `Bus - Stereo Reverse`,
+      description: 'Sets Stereo Reverse on the specified Bus',
+      options: [options(instance).busSelect, options(instance).toggle],
+      callback: async (action) => {
+        const bus = action.options.bus === 'Selected' ? instance.selectedBus : action.options.bus
+        const busIndex = busName.indexOf(bus)
+
+        if (!instance.data.busState[busIndex]) return
+
+        let value = instance.data.busState[busIndex].mono ? 0 : 2
+        if (action.options.type === 'On') value = 2
+        if (action.options.type === 'Off') value = 0
+
+        if (instance.data.busState[busIndex].mono ? 1 : 0 !== value) {
+          return instance.connection.sendCommand(`Bus[${busIndex}].Mono=${value}`)
         }
 
         return

@@ -8,6 +8,9 @@ Companion module for connecting over VBAN to Voicemeeter either locally or on a 
 
 
 # Recent Patches
+**v3.1.0**
+- Added `Bus - Stereo Reverse` Action and Feedback for reversing left and right channels on a bus
+
 **v3.0.0**
 - Breaking Changes: Some Variables have been changed from Strings to either boolean or number
 - Updated API version to allow for Expression in most Action/Feedback options
